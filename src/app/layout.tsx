@@ -16,25 +16,29 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL("https://jgcom.fr"),
   title: {
-    default: "JGCOM : prestataire événementiel premium en Île-de-France",
+    default: "JGCOM | Prestataire technique événementiel à Paris et en Île-de-France",
     template: "%s | JGCOM",
   },
   description:
-    "JGCOM conçoit et déploie des prestations techniques événementielles premium : sonorisation, éclairage, vidéo, structures, scènes, tentes et mobilier pour entreprises, collectivités et agences.",
+    "JGCOM accompagne entreprises, collectivités et agences avec des prestations techniques événementielles : sonorisation, éclairage, vidéo, structures, scènes, tentes, décoration et mobilier à Paris et en Île-de-France.",
   keywords: [
-    "prestataire événementiel",
     "prestataire technique événementiel",
+    "prestataire événementiel Paris",
+    "prestataire événementiel Île-de-France",
     "sonorisation événementielle",
     "éclairage événementiel",
     "vidéo événementielle",
-    "location matériel événementiel",
-    "prestataire événementiel Île-de-France",
-    "prestation technique événementielle Paris",
+    "structures événementielles",
+    "scène événementielle",
+    "tente événementielle",
+    "mobilier événementiel",
+    "prestation technique pour événement d'entreprise",
+    "prestataire technique pour collectivités",
   ],
   openGraph: {
-    title: "JGCOM : prestataire événementiel premium en Île-de-France",
+    title: "JGCOM | Prestataire technique événementiel à Paris et en Île-de-France",
     description:
-      "Des dispositifs techniques élégants, fiables et pensés pour la conversion de vos événements professionnels.",
+      "Sonorisation, éclairage, vidéo, structures, scènes, tentes, décoration et mobilier pour entreprises, collectivités et agences.",
     url: "https://jgcom.fr",
     siteName: "JGCOM",
     images: [
@@ -57,6 +61,25 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "JGCOM",
+  url: "https://jgcom.fr",
+  logo: "https://jgcom.fr/JGCOM.svg",
+  description:
+    "Prestataire technique événementiel pour entreprises, collectivités et agences : sonorisation, éclairage, vidéo, structures, scènes, tentes, décoration et mobilier.",
+  areaServed: ["Paris", "Île-de-France"],
+  knowsAbout: [
+    "sonorisation événementielle",
+    "éclairage événementiel",
+    "vidéo événementielle",
+    "structures événementielles",
+    "scènes et couvertures",
+    "mobilier événementiel",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -65,6 +88,10 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${inter.variable} ${manrope.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <JgcomMenu />
         {children}
       </body>
